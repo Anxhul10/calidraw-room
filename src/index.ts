@@ -60,6 +60,7 @@ app.use((req, res, next) => {
   next();
 });
 
+
 // JSON & body parsing with 50mb limit for canvas images
 app.use(express.json({ limit: "50mb" }));
 app.use(express.urlencoded({ extended: true, limit: "50mb" }));
@@ -69,6 +70,16 @@ app.use(express.static("public"));
 app.get("/", (req, res) => {
   res.send("Excalidraw collaboration server is up :)");
 });
+
+// wake up the calidraw server
+app.get("/health", (_req, res) => {
+  res.status(200).json({
+    status: "ok",
+    service: "calidraw-room",
+    timestamp: new Date().toISOString(),
+  });
+});
+
 
 // Mount Invoice API
 app.use("/api/invoices", invoiceRoutes);
